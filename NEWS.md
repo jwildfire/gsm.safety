@@ -5,6 +5,12 @@ work accumulates under a vX.Y.Z (Upcoming) heading that loses the suffix when
 the release is cut; the GitHub release publishes from the section verbatim.
 -->
 
+# gsm.safety v1.2.1 (Upcoming)
+
+## Also in this release
+
+- **The expanded participant profile draws its chart beside its controls.** With safety.viz v1.12.0 the chart was pushed below the controls and over the table. The bundle moves to safety.viz v1.14.0; the fix is safety.viz v1.13.0's, and v1.14.0 changes no chart. No widget's settings, data or figures change. [#164](https://github.com/jwildfire/gsm.safety/issues/164), [#178](https://github.com/jwildfire/gsm.safety/issues/178)
+
 # gsm.safety v1.2.0
 
 **See it move:** the [annotated v1.2.0 demo](https://jwildfire.github.io/obot.roadmap/reports/gsm-safety-v1.2.0-demo/) has captures, try-it steps and the detail behind everything below.

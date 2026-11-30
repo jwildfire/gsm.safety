@@ -79,12 +79,14 @@ test_that("the v1.2.0 NEWS bullets describe the collision guard and the criterio
   expect_no_match(strData, "Every row carries[^.;]*criterion text")
 })
 
-test_that("v1.2.0 is released: the newest section, without the Upcoming suffix, in the release-notes shape, led by the death count (#151, #156)", {
+test_that("v1.2.0 is released: the newest released section, without the Upcoming suffix, in the release-notes shape, led by the death count (#151, #156, #178)", {
   chrLines <- readLines(strNewsMd(), warn = FALSE)
-  # The release is published, so no section says it is still to come, and the
-  # newest section is v1.2.0. The next work to land on dev opens the next one.
-  expect_false(any(grepl("\\(Upcoming\\)", grep("^# ", chrLines, value = TRUE))))
-  expect_identical(grep("^# gsm.safety v", chrLines, value = TRUE)[1], "# gsm.safety v1.2.0")
+  # The release is published, so its section no longer says it is still to
+  # come, and it is the newest released section. The next work to land on dev
+  # opened the next one (#178): only that first section may be Upcoming.
+  chrHeadings <- grep("^# gsm.safety v", chrLines, value = TRUE)
+  expect_false(any(grepl("\\(Upcoming\\)", chrHeadings[-1])))
+  expect_identical(grep("\\(Upcoming\\)", chrHeadings, value = TRUE, invert = TRUE)[1], "# gsm.safety v1.2.0")
   expect_false(any(grepl("^# gsm.safety v1\\.[345]\\.0", chrLines)))
   expect_identical(as.character(utils::packageVersion("gsm.safety")), "1.2.0")
 
@@ -130,5 +132,23 @@ test_that("the v1.2.0 notes credit the eDISH correction to the composite view, a
   strLeft <- grep("safety.viz/issues/259", chrAlso, value = TRUE)
   expect_length(strLeft, 1)
   expect_match(strLeft, "ship", fixed = TRUE)
+})
+
+test_that("the upcoming notes carry the safety.viz v1.14.0 catch-up and say what a widget user sees (#178)", {
+  chrLines <- readLines(strNewsMd(), warn = FALSE)
+  expect_match(grep("^# gsm.safety v", chrLines, value = TRUE)[1], "\\(Upcoming\\)$")
+
+  nStart <- grep("^# gsm.safety v", chrLines)[1:2]
+  chrSection <- chrLines[seq(nStart[1], nStart[2] - 1)]
+  strBullet <- grep("safety.viz v1.14.0", chrSection, value = TRUE, fixed = TRUE)
+  expect_length(strBullet, 1)
+  expect_match(strBullet, "participant profile", fixed = TRUE)
+  expect_match(strBullet, "v1.14.0 changes no chart", fixed = TRUE)
+  expect_match(strBullet, "gsm.safety/issues/164", fixed = TRUE)
+  expect_match(
+    strBullet,
+    utils::packageDescription("gsm.safety")[["Config/safetyviz/version"]],
+    fixed = TRUE
+  )
 })
 

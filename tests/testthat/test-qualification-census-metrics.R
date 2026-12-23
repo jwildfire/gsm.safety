@@ -121,8 +121,10 @@ RouteA_Census <- function() {
   # the package keeps calling gsm.core's re-exports until that move is its own
   # piece of work.
   lWorkflows <- suppressWarnings(gsm.core::MakeWorkflowList(
+    # SUBJ reads Mapped_IE and Mapped_PD since gsm.mapping 1.4.0 (#183)
     strNames = c(
-      "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death", "AE", "LB"
+      "IE", "PD", "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death",
+      "AE", "LB"
     ),
     strPackage = "gsm.mapping"
   ))

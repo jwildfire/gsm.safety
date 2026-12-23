@@ -136,7 +136,10 @@ test_that("route B: the recorded snapshot of the bundled study (#56)", {
 
 RouteA <- function() {
   lWorkflows <- gsm.core::MakeWorkflowList(
-    strNames = c("SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death"),
+    # SUBJ reads Mapped_IE and Mapped_PD since gsm.mapping 1.4.0 (#183)
+    strNames = c(
+      "IE", "PD", "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death"
+    ),
     strPackage = "gsm.mapping"
   )
   lMapped <- suppressWarnings(suppressMessages({

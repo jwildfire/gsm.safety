@@ -134,7 +134,7 @@ test_that("the v1.2.0 notes credit the eDISH correction to the composite view, a
   expect_match(strLeft, "ship", fixed = TRUE)
 })
 
-test_that("the upcoming notes carry the safety.viz v1.15.0 catch-up and say what a widget user sees (#164)", {
+test_that("the upcoming notes carry the safety.viz v1.15.0 catch-up and say what a widget user sees (#164, #178)", {
   chrLines <- readLines(strNewsMd(), warn = FALSE)
   expect_match(grep("^# gsm.safety v", chrLines, value = TRUE)[1], "\\(Upcoming\\)$")
 

@@ -121,8 +121,10 @@ RouteA_Census <- function() {
   # the package keeps calling gsm.core's re-exports until that move is its own
   # piece of work.
   lWorkflows <- suppressWarnings(gsm.core::MakeWorkflowList(
+    # SUBJ reads Mapped_IE and Mapped_PD since gsm.mapping 1.4.0 (#183)
     strNames = c(
-      "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death", "AE", "LB"
+      "IE", "PD", "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death",
+      "AE", "LB"
     ),
     strPackage = "gsm.mapping"
   ))
@@ -194,7 +196,7 @@ test_that("route B: the recorded snapshot of the bundled study (#58)", {
   expect_identical(as.numeric(lB$OnTreatmentPositive), RECORDED_CENSUS$CensusDosed)
 })
 
-test_that("route A: every census metric agrees with the records (#58)", {
+test_that("route A: every census metric agrees with the records (#58, #183)", {
   skip_if_not_installed("gsm.mapping")
   skip_if_not_installed("yaml")
 
@@ -248,7 +250,7 @@ test_that("route A: the recorded snapshot of the published rows (#58)", {
   }
 })
 
-test_that("saf0011 has no second route on this study, and stops rather than reporting zero (#58)", {
+test_that("saf0011 has no second route on this study, and stops rather than reporting zero (#58, #183)", {
   skip_if_not_installed("gsm.mapping")
   skip_if_not_installed("yaml")
 

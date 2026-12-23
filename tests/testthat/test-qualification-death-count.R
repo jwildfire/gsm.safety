@@ -136,7 +136,10 @@ test_that("route B: the recorded snapshot of the bundled study (#56)", {
 
 RouteA <- function() {
   lWorkflows <- gsm.core::MakeWorkflowList(
-    strNames = c("SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death"),
+    # SUBJ reads Mapped_IE and Mapped_PD since gsm.mapping 1.4.0 (#183)
+    strNames = c(
+      "IE", "PD", "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death"
+    ),
     strPackage = "gsm.mapping"
   )
   lMapped <- suppressWarnings(suppressMessages({
@@ -153,7 +156,7 @@ RouteA <- function() {
   list(Mapped = lMapped, Summary = lResult$Analysis_Summary)
 }
 
-test_that("route A: the saf0004 workflow agrees with the records (#56)", {
+test_that("route A: the saf0004 workflow agrees with the records (#56, #183)", {
   skip_if_not_installed("gsm.mapping")
   skip_if_not_installed("yaml")
 

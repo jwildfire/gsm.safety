@@ -55,8 +55,10 @@ CensusReportSettings <- function() {
 
 BundledCensusReport <- function() {
   lWorkflows <- suppressWarnings(gsm.core::MakeWorkflowList(
+    # SUBJ reads Mapped_IE and Mapped_PD since gsm.mapping 1.4.0 (#183)
     strNames = c(
-      "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death", "AE", "LB"
+      "IE", "PD", "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death",
+      "AE", "LB"
     ),
     strPackage = "gsm.mapping"
   ))
@@ -212,7 +214,8 @@ test_that("a census batch including the ECG metric stops on the missing domain (
   # spec-declared input the study does not supply. Loud, and never a zero.
   lWorkflows <- suppressWarnings(gsm.core::MakeWorkflowList(
     strNames = c(
-      "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death", "AE", "LB"
+      "IE", "PD", "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death",
+      "AE", "LB"
     ),
     strPackage = "gsm.mapping"
   ))
@@ -291,7 +294,8 @@ CENSUS_PAYLOAD_LABELS <- list(
 BundledSafetyCensus <- function() {
   lWorkflows <- suppressWarnings(gsm.core::MakeWorkflowList(
     strNames = c(
-      "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death", "AE", "LB"
+      "IE", "PD", "SUBJ", "STUDCOMP", "OverallResponse", "Randomization", "Death",
+      "AE", "LB"
     ),
     strPackage = "gsm.mapping"
   ))

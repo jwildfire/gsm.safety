@@ -156,7 +156,7 @@ RouteA <- function() {
   list(Mapped = lMapped, Summary = lResult$Analysis_Summary)
 }
 
-test_that("route A: the saf0004 workflow agrees with the records (#56)", {
+test_that("route A: the saf0004 workflow agrees with the records (#56, #183)", {
   skip_if_not_installed("gsm.mapping")
   skip_if_not_installed("yaml")
 
